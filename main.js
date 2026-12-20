@@ -8,9 +8,13 @@ window.__NUVIO_TIZEN_PLUGIN_SERVICE_ID__ = "NuvioTV001.PluginService";
 
 var tvInput = window.tizen && window.tizen.tvinputdevice;
 if (tvInput && typeof tvInput.registerKey === "function") {
+  // Registered once here, before the app bundle loads, so the keys work during
+  // the compatibility gate. The Tizen adapter skips its own registration when
+  // this flag is set (the two lists used to overlap on eight media keys).
   [
     "Back",
     "Return",
+    "Info",
     "MediaPlay",
     "MediaPause",
     "MediaPlayPause",
@@ -24,6 +28,7 @@ if (tvInput && typeof tvInput.registerKey === "function") {
       tvInput.registerKey(keyName);
     } catch (_) {}
   });
+  window.__NUVIO_TIZEN_MEDIA_KEYS_REGISTERED__ = true;
 }
 
 function loadScript(src) {
@@ -43,13 +48,14 @@ function loadScript(src) {
 }
 
 function startNuvioApp() {
-  loadScript("nuvio.env.js");
-  loadScript("assets/libs/qrcode-generator.js");
-  loadScript("app.bundle.js");
+  // Ajout : ?v= force la TV à reprendre les nouveaux fichiers au lieu de ceux en cache.
+  loadScript("nuvio.env.js?v=165");
+  // assets/libs/qrcode-generator.js is loaded on demand by the QR screens.
+  loadScript(window.NuvioBootGuard.resolveAppBundle() + "?v=165");
 }
 
 if (isRealTizen && window.NuvioBootGuard && typeof window.NuvioBootGuard.runCompatibilityGate === "function") {
-  window.NuvioBootGuard.runCompatibilityGate({"platform":"tizen","minVersion":4,"minChrome":56,"requiredLabel":"Samsung Tizen 4.0+ · Chromium 56+ (2018+)"}, startNuvioApp);
+  window.NuvioBootGuard.runCompatibilityGate({"platform":"tizen","minVersion":3,"minChrome":38,"requiredLabel":"Samsung Tizen 3.0+ · Chromium 38+ (2017+)"}, startNuvioApp);
 } else {
   startNuvioApp();
 }
