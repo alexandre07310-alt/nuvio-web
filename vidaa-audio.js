@@ -12,7 +12,7 @@
   if (!/[?&]frame=1/.test(location.search)) return;
 
   var FORCE = /[?&]vidaaAudioTest=1/.test(location.search); // test : agit même si le son marche
-  var SHOW = true; // petits messages à l'écran pendant la phase de test
+  var SHOW = false; // messages à l'écran : true pour diagnostiquer (le journal reste dans localStorage)
   var LOG_KEY = "nuvio.vidaaAudioLog";
 
   function toast(text) {
