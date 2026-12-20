@@ -17,7 +17,7 @@
   var z = Math.min((window.innerWidth || 1920) / 1920, (window.innerHeight || 1080) / 1080);
   f.style.webkitTransform = f.style.transform = "scale(" + z + ")";
   // b= change à chaque version de Nuvio pour que la TV ne garde pas l'ancienne page en cache.
-  f.src = "index.html" + (location.search ? location.search + "&" : "?") + "frame=1&b=165" + location.hash;
+  f.src = "index.html" + (location.search ? location.search + "&" : "?") + "frame=1&b=1651" + location.hash;
   function keepFocus() { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }
   f.onload = keepFocus;
   window.onfocus = keepFocus;
